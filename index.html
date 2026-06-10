@@ -1,0 +1,1162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>English for Ethiopian Stars! ⭐</title>
+    <style>
+        /* Modern CSS Variables for a Bright, Kid-Friendly Theme */
+        :root {
+            --primary-green: #2E7D32; /* Ethiopian Green */
+            --primary-yellow: #FBC02D; /* Warm Sun Yellow */
+            --primary-red: #D32F2F; /* Ethiopian Red */
+            --bg-playful: #F1F8E9; /* Super soft pastel green */
+            --text-dark: #2C3E50;
+            --card-shadow: 0 8px 16px rgba(0, 0, 0, 0.08);
+            --card-hover-shadow: 0 12px 24px rgba(0, 0, 0, 0.15);
+            --font-playful: 'Quicksand', 'Nunito', 'Segoe UI', -apple-system, sans-serif;
+        }
+
+        /* Base Resets and Layout */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: var(--font-playful);
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            background-color: var(--bg-playful);
+            color: var(--text-dark);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            overflow-x: hidden;
+        }
+
+        /* Decorative Header Inspired by Ethiopian Colors */
+        header {
+            background: linear-gradient(135deg, #e8f5e9 0%, #fff9c4 50%, #ffebee 100%);
+            border-bottom: 8px solid var(--primary-yellow);
+            padding: 20px 15px;
+            text-align: center;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+            position: relative;
+        }
+
+        .flag-stripes {
+            height: 12px;
+            width: 100%;
+            display: flex;
+            position: absolute;
+            top: 0;
+            left: 0;
+        }
+        .stripe-green { flex: 1; background-color: var(--primary-green); }
+        .stripe-yellow { flex: 1; background-color: var(--primary-yellow); }
+        .stripe-red { flex: 1; background-color: var(--primary-red); }
+
+        .app-title {
+            font-size: 2.2rem;
+            color: #1B5E20;
+            margin-top: 10px;
+            margin-bottom: 5px;
+            text-shadow: 1px 1px 0px #fff, 2px 2px 0px rgba(0,0,0,0.1);
+            font-weight: 800;
+        }
+
+        .subtitle {
+            font-size: 1.1rem;
+            color: #555;
+            font-weight: 600;
+        }
+
+        /* Navigation Tabs */
+        .navigation {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            padding: 15px;
+            max-width: 800px;
+            margin: 0 auto;
+            width: 100%;
+        }
+
+        .nav-btn {
+            flex: 1;
+            padding: 14px 10px;
+            border: none;
+            border-radius: 20px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.2s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 4px;
+        }
+
+        .nav-btn .amharic-label {
+            font-size: 0.8rem;
+            opacity: 0.85;
+            font-weight: normal;
+        }
+
+        .nav-btn-learn { background-color: #81C784; color: white; }
+        .nav-btn-grammar { background-color: #FFD54F; color: #5D4037; }
+        .nav-btn-quiz { background-color: #FF8A80; color: white; }
+
+        .nav-btn:hover, .nav-btn:focus {
+            transform: translateY(-4px);
+        }
+
+        .nav-btn.active {
+            transform: scale(1.06);
+            box-shadow: 0 6px 12px rgba(0,0,0,0.2);
+            outline: 4px solid var(--text-dark);
+        }
+
+        /* Main Game Space */
+        main {
+            flex: 1;
+            max-width: 900px;
+            width: 100%;
+            margin: 0 auto;
+            padding: 15px;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* Learning View Panel */
+        .view-panel {
+            display: none;
+            animation: bounceIn 0.5s ease;
+        }
+
+        .view-panel.active-view {
+            display: block;
+        }
+
+        /* Vocab Cards Grid */
+        .cards-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 20px;
+            margin-top: 15px;
+        }
+
+        .vocab-card {
+            background-color: white;
+            border: 4px solid #E8F5E9;
+            border-radius: 24px;
+            padding: 20px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            box-shadow: var(--card-shadow);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .vocab-card:hover {
+            transform: translateY(-8px) scale(1.02);
+            box-shadow: var(--card-hover-shadow);
+            border-color: #C8E6C9;
+        }
+
+        .vocab-card:active {
+            transform: scale(0.95);
+        }
+
+        .vocab-icon {
+            font-size: 4rem;
+            margin-bottom: 12px;
+            display: inline-block;
+            transition: transform 0.2s ease;
+        }
+
+        .vocab-card:hover .vocab-icon {
+            transform: scale(1.15) rotate(5deg);
+        }
+
+        .vocab-word {
+            font-size: 1.6rem;
+            font-weight: 800;
+            color: var(--text-dark);
+            margin-bottom: 4px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+        }
+
+        .vocab-amharic {
+            font-size: 1.1rem;
+            color: #66BB6A;
+            font-weight: 700;
+            background-color: #F1F8E9;
+            padding: 4px 12px;
+            border-radius: 12px;
+            display: inline-block;
+        }
+
+        /* Pronounce/Speaker Badge */
+        .speaker-badge {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            background-color: #E8F5E9;
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.9rem;
+            color: var(--primary-green);
+            transition: all 0.2s;
+        }
+
+        .vocab-card:hover .speaker-badge {
+            background-color: var(--primary-green);
+            color: white;
+        }
+
+        /* Section Headings */
+        .section-header {
+            text-align: center;
+            margin: 20px 0;
+            background: white;
+            padding: 12px;
+            border-radius: 16px;
+            box-shadow: var(--card-shadow);
+        }
+
+        .section-header h3 {
+            font-size: 1.5rem;
+            color: #2E7D32;
+        }
+
+        /* Grammar Activity CSS */
+        .grammar-wrapper {
+            background: white;
+            border-radius: 28px;
+            padding: 25px;
+            box-shadow: var(--card-shadow);
+            text-align: center;
+            border: 4px solid #FFF59D;
+            max-width: 650px;
+            margin: 20px auto;
+        }
+
+        .instruction-box {
+            font-size: 1.2rem;
+            margin-bottom: 20px;
+            font-weight: bold;
+            color: #5D4037;
+            background: #FFFDE7;
+            padding: 10px;
+            border-radius: 15px;
+            border-left: 5px solid var(--primary-yellow);
+        }
+
+        .sentence-box {
+            font-size: 1.8rem;
+            font-weight: 700;
+            margin: 25px 0;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            align-items: center;
+            gap: 10px;
+            line-height: 2.5rem;
+        }
+
+        .sentence-subject {
+            background-color: #E3F2FD;
+            padding: 5px 15px;
+            border-radius: 12px;
+            color: #0D47A1;
+            position: relative;
+        }
+
+        .subject-helper {
+            display: block;
+            font-size: 0.85rem;
+            color: #1976D2;
+            font-weight: 600;
+            line-height: 1rem;
+        }
+
+        .blank-space {
+            border-bottom: 4px dashed #757575;
+            min-width: 120px;
+            height: 50px;
+            display: inline-flex;
+            justify-content: center;
+            align-items: center;
+            color: #D32F2F;
+            font-weight: 800;
+            font-size: 2rem;
+            transition: all 0.2s;
+            cursor: pointer;
+        }
+
+        .blank-space.filled {
+            border-bottom: none;
+            background: #E8F5E9;
+            color: #2E7D32;
+            padding: 0 15px;
+            border-radius: 12px;
+        }
+
+        .verb-options {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-top: 25px;
+            flex-wrap: wrap;
+        }
+
+        .verb-btn {
+            background-color: #FFF9C4;
+            border: 3px solid #FBC02D;
+            border-radius: 18px;
+            padding: 15px 30px;
+            font-size: 1.5rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.2s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            color: #5D4037;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+
+        .verb-btn:hover, .verb-btn:focus {
+            transform: translateY(-4px);
+            background-color: #FFF59D;
+            box-shadow: 0 6px 12px rgba(0,0,0,0.15);
+        }
+
+        .verb-btn:active {
+            transform: scale(0.95);
+        }
+
+        /* Guessing Game Visuals */
+        .quiz-wrapper {
+            background: white;
+            border-radius: 28px;
+            padding: 25px;
+            box-shadow: var(--card-shadow);
+            text-align: center;
+            border: 4px solid #FFCDD2;
+            max-width: 600px;
+            margin: 20px auto;
+        }
+
+        .quiz-visual-container {
+            background: #FFEBEE;
+            border-radius: 20px;
+            height: 200px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 20px 0;
+            position: relative;
+        }
+
+        .quiz-svg-graphic {
+            width: 150px;
+            height: 150px;
+        }
+
+        .quiz-options {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 12px;
+            margin-top: 20px;
+        }
+
+        .quiz-btn {
+            background-color: #ECEFF1;
+            border: 3px solid #CFD8DC;
+            border-radius: 20px;
+            padding: 16px;
+            font-size: 1.4rem;
+            font-weight: 800;
+            cursor: pointer;
+            transition: all 0.2s;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-left: 25px;
+            padding-right: 25px;
+        }
+
+        .quiz-btn .btn-amharic {
+            font-size: 0.95rem;
+            color: #78909C;
+            font-weight: normal;
+        }
+
+        .quiz-btn:hover {
+            background-color: #E2E8F0;
+            transform: scale(1.02);
+        }
+
+        /* Feedback states & animations */
+        @keyframes bounceIn {
+            0% { transform: scale(0.3); opacity: 0; }
+            50% { transform: scale(1.05); opacity: 0.8; }
+            70% { transform: scale(0.9); opacity: 0.9; }
+            100% { transform: scale(1); opacity: 1; }
+        }
+
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            20%, 60% { transform: translateX(-10px); }
+            40%, 80% { transform: translateX(10px); }
+        }
+
+        .shake-element {
+            animation: shake 0.4s ease;
+            border-color: var(--primary-red) !important;
+        }
+
+        .correct-pulse {
+            animation: pulse-green 0.5s ease infinite alternate;
+        }
+
+        @keyframes pulse-green {
+            0% { box-shadow: 0 0 0 0px rgba(76, 175, 80, 0.7); }
+            100% { box-shadow: 0 0 0 15px rgba(76, 175, 80, 0); }
+        }
+
+        /* Score & Progress Tracker */
+        .score-tracker {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background-color: white;
+            padding: 15px 25px;
+            border-radius: 20px;
+            margin-bottom: 15px;
+            box-shadow: var(--card-shadow);
+            border-left: 8px solid var(--primary-green);
+        }
+
+        .stars-container {
+            display: flex;
+            gap: 5px;
+            font-size: 1.4rem;
+            color: var(--primary-yellow);
+        }
+
+        .score-text {
+            font-size: 1.1rem;
+            font-weight: bold;
+            color: #37474F;
+        }
+
+        /* Confetti Effect Overlays */
+        #confetti-canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 999;
+        }
+
+        /* Voice settings banner */
+        .voice-settings {
+            background-color: #E0F2F1;
+            padding: 8px 15px;
+            border-radius: 12px;
+            font-size: 0.85rem;
+            text-align: center;
+            color: #004D40;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            margin-bottom: 15px;
+        }
+
+        .voice-badge {
+            background-color: #009688;
+            color: white;
+            padding: 2px 8px;
+            border-radius: 6px;
+            font-size: 0.75rem;
+        }
+
+        /* Next Button */
+        .action-btn {
+            background-color: #4CAF50;
+            color: white;
+            border: none;
+            border-radius: 20px;
+            padding: 12px 28px;
+            font-size: 1.2rem;
+            font-weight: bold;
+            cursor: pointer;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.15);
+            transition: all 0.2s;
+            margin-top: 20px;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .action-btn:hover {
+            background-color: #43A047;
+            transform: scale(1.05);
+        }
+
+        /* Celebration Modal overlay */
+        .overlay {
+            position: fixed;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background: rgba(0,0,0,0.6);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            z-index: 1000;
+            padding: 20px;
+        }
+
+        .modal {
+            background: white;
+            border-radius: 30px;
+            padding: 30px;
+            text-align: center;
+            max-width: 450px;
+            width: 100%;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+            border: 8px solid var(--primary-yellow);
+            animation: bounceIn 0.5s ease;
+        }
+
+        .modal-title {
+            font-size: 2rem;
+            color: var(--primary-green);
+            margin-bottom: 10px;
+        }
+
+        .modal-text {
+            font-size: 1.2rem;
+            margin-bottom: 20px;
+            color: #555;
+        }
+
+        .modal-button {
+            background-color: var(--primary-green);
+            color: white;
+            font-size: 1.3rem;
+            font-weight: bold;
+            border: none;
+            border-radius: 20px;
+            padding: 12px 30px;
+            cursor: pointer;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+        }
+
+        .modal-button:hover {
+            transform: translateY(-2px);
+        }
+
+        /* Touch device custom scroll & optimization */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #E8F5E9;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #C8E6C9;
+            border-radius: 4px;
+        }
+
+        /* Responsive Breakpoints */
+        @media (max-width: 600px) {
+            .app-title { font-size: 1.7rem; }
+            .nav-btn { font-size: 0.9rem; padding: 10px 5px; }
+            .nav-btn .amharic-label { font-size: 0.7rem; }
+            .cards-grid { grid-template-columns: repeat(2, 1fr); gap: 10px; }
+            .vocab-card { padding: 15px 10px; border-radius: 18px; }
+            .vocab-icon { font-size: 3rem; }
+            .vocab-word { font-size: 1.2rem; }
+            .vocab-amharic { font-size: 0.9rem; }
+            .sentence-box { font-size: 1.3rem; }
+            .blank-space { min-width: 90px; height: 40px; font-size: 1.4rem; }
+            .verb-btn { font-size: 1.2rem; padding: 10px 20px; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Decorative Top Stripes (Ethiopian Flag Representation) -->
+    <div class="flag-stripes">
+        <div class="stripe-green"></div>
+        <div class="stripe-yellow"></div>
+        <div class="stripe-red"></div>
+    </div>
+
+    <!-- Header Section -->
+    <header>
+        <h1 class="app-title">Ethiopian Stars! ⭐</h1>
+        <p class="subtitle">English for Grade 1 (የ፩ኛ ክፍል እንግሊዝኛ)</p>
+    </header>
+
+    <!-- Main Content Container -->
+    <main>
+
+        <!-- Dynamic TTS Status Info -->
+        <div class="voice-settings" id="voice-banner">
+            <span>🔊 Reading Voice:</span>
+            <span class="voice-badge" id="voice-desc">Loading Voice...</span>
+        </div>
+
+        <!-- Score Board (Tracks stars collected!) -->
+        <div class="score-tracker">
+            <div>
+                <span class="score-text" id="score-label">My Stars (ኮከቦቼ):</span>
+                <span class="score-text" style="color: var(--primary-green); font-size: 1.4rem;" id="stars-count">0</span>
+            </div>
+            <div class="stars-container" id="stars-visual">
+                ⭐
+            </div>
+        </div>
+
+        <!-- Top Tab Bar for Navigation -->
+        <div class="navigation">
+            <button class="nav-btn nav-btn-learn active" onclick="switchTab('learn')">
+                <span>📖 Words</span>
+                <span class="amharic-label">ቃላት መማሪያ</span>
+            </button>
+            <button class="nav-btn nav-btn-grammar" onclick="switchTab('grammar')">
+                <span>⚡ Verbs</span>
+                <span class="amharic-label">ሰዋስው መጫወቻ</span>
+            </button>
+            <button class="nav-btn nav-btn-quiz" onclick="switchTab('quiz')">
+                <span>🎨 Quiz</span>
+                <span class="amharic-label">የስዕል ጥያቄ</span>
+            </button>
+        </div>
+
+        <!-- SECTION 1: Learn Vocabulary Panel -->
+        <div id="view-learn" class="view-panel active-view">
+            <div class="section-header">
+                <h3>Tap to Hear the Accent! (ድምጹን ለመስማት ይጫኑ!)</h3>
+            </div>
+            
+            <div class="section-header" style="background: #E8F5E9; border: 2px dashed #81C784;">
+                <h4 style="color: #2E7D32;">Actions & Senses (ድርጊቶች እና ስሜቶች)</h4>
+            </div>
+            <div class="cards-grid" id="vocab-grid-senses">
+                <!-- Injected dynamically via JavaScript -->
+            </div>
+
+            <div class="section-header" style="background: #FFF9C4; border: 2px dashed #FBC02D; margin-top: 30px;">
+                <h4 style="color: #F57F17;">Pronouns & Names (ሰዎች እና ስሞች)</h4>
+            </div>
+            <div class="cards-grid" id="vocab-grid-pronouns">
+                <!-- Injected dynamically via JavaScript -->
+            </div>
+        </div>
+
+        <!-- SECTION 2: Interactive Verbs Activity -->
+        <div id="view-grammar" class="view-panel">
+            <div class="grammar-wrapper" id="grammar-box">
+                <div class="instruction-box">
+                    <span>Fill the gap with AM, IS, or ARE!</span><br>
+                    <span style="font-weight: normal; font-size: 0.95rem;">ባዶ ቦታውን በ ትክክለኛው ቃል ይሙሉ!</span>
+                </div>
+
+                <div class="sentence-box" id="grammar-sentence-area">
+                    <!-- Sentences generated dynamically here -->
+                </div>
+
+                <div class="verb-options">
+                    <button class="verb-btn" onclick="checkVerbAnswer('am')">am</button>
+                    <button class="verb-btn" onclick="checkVerbAnswer('is')">is</button>
+                    <button class="verb-btn" onclick="checkVerbAnswer('are')">are</button>
+                </div>
+
+                <div id="grammar-feedback" style="margin-top: 20px; font-size: 1.3rem; font-weight: bold; min-height: 40px;"></div>
+
+                <button class="action-btn" id="next-grammar-btn" style="display: none;" onclick="setupNextGrammarQuestion()">
+                    <span>Next Sentence (ቀጣይ ጥያቄ)</span> 👉
+                </button>
+            </div>
+        </div>
+
+        <!-- SECTION 3: Picture Guessing Game -->
+        <div id="view-quiz" class="view-panel">
+            <div class="quiz-wrapper" id="quiz-card">
+                <div class="instruction-box" style="background: #FFEBEE; border-left: 5px solid var(--primary-red);">
+                    <span style="color: var(--primary-red);">What is this action?</span><br>
+                    <span style="font-weight: normal; font-size: 0.95rem; color: #555;">ይህ ምስል የትኛውን ድርጊት ያሳያል?</span>
+                </div>
+
+                <!-- Picture Area (Interactive SVGs) -->
+                <div class="quiz-visual-container" id="quiz-visual-target">
+                    <!-- Dynamic SVG injected here -->
+                </div>
+
+                <!-- Options -->
+                <div class="quiz-options" id="quiz-options-area">
+                    <!-- Dynamic multiple choice buttons injected here -->
+                </div>
+
+                <div id="quiz-feedback" style="margin-top: 20px; font-size: 1.3rem; font-weight: bold; min-height: 40px;"></div>
+
+                <button class="action-btn" id="next-quiz-btn" style="display: none;" onclick="setupNextQuizQuestion()">
+                    <span>Next Quiz (ቀጣይ ጥያቄ)</span> 👉
+                </button>
+            </div>
+        </div>
+
+    </main>
+
+    <!-- Celebration Modal (For complete lessons!) -->
+    <div class="overlay" id="celebration-modal">
+        <div class="modal">
+            <div class="vocab-icon">🏆</div>
+            <h2 class="modal-title">Melkam Yihun! (ድንቅ ነው!)</h2>
+            <p class="modal-text">You earned a star! Keep learning, you are brilliant! ⭐</p>
+            <button class="modal-button" onclick="closeCelebration()">Play Again (እንደገና ተጫወት)</button>
+        </div>
+    </div>
+
+    <!-- Screen Canvas for Custom Fireworks/Confetti -->
+    <canvas id="confetti-canvas"></canvas>
+
+    <script>
+        /* Vocabulary Database (with explicit phonetic and Amharic assistance) */
+        const vocabulary = [
+            // Senses & Action verbs
+            { word: "taste", category: "sense", amharic: "መቅመስ", sound: "taste", icon: "👅", helper: "Meqmes" },
+            { word: "touch", category: "sense", amharic: "መንካት", sound: "touch", icon: "🖐️", helper: "Menkat" },
+            { word: "smell", category: "sense", amharic: "ማሽተት", sound: "smell", icon: "👃", helper: "Mashtet" },
+            { word: "walk", category: "sense", amharic: "መራመድ", sound: "walk", icon: "🚶", helper: "Mehamed" },
+            { word: "hear", category: "sense", amharic: "መስማት", sound: "hear", icon: "👂", helper: "Mesmat" },
+            { word: "see", category: "sense", amharic: "ማየት", sound: "see", icon: "👁️", helper: "Mayet" },
+            { word: "eat", category: "sense", amharic: "መብላት", sound: "eat", icon: "🍎", helper: "Meblat" },
+
+            // Pronouns & Names
+            { word: "I", category: "pronoun", amharic: "እኔ", sound: "I", icon: "👦", helper: "Iné" },
+            { word: "we", category: "pronoun", amharic: "እኛ", sound: "we", icon: "🧑‍🤝‍🧑", helper: "Inya" },
+            { word: "you", category: "pronoun", amharic: "አንተ / አንቺ", sound: "you", icon: "🫵", helper: "Ante / Anchi" },
+            { word: "they", category: "pronoun", amharic: "እነሱ", sound: "they", icon: "👥", helper: "Inesu" },
+            { word: "she", category: "pronoun", amharic: "እሷ", sound: "she", icon: "👧", helper: "Iswa" },
+            { word: "he", category: "pronoun", amharic: "እሱ", sound: "he", icon: "👦", helper: "Isu" },
+            { word: "it", category: "pronoun", amharic: "እሱ / እሷ (ለእንስሳ)", sound: "it", icon: "🐶", helper: "Isu/Iswa" },
+            { word: "Fetya", category: "pronoun", amharic: "ፈትያ", sound: "Fetya", icon: "👩", helper: "Fetya (Girl)" },
+            { word: "Hayat", category: "pronoun", amharic: "ሀያት", sound: "Hayat", icon: "👩", helper: "Hayat (Girl)" },
+            { word: "Bete", category: "pronoun", amharic: "ቤቴ", sound: "Bete", icon: "👧", helper: "Bete (Girl)" },
+            { word: "Alazar", category: "pronoun", amharic: "አልአዛር", sound: "Alazar", icon: "👦", helper: "Alazar (Boy)" },
+            { word: "Aman", category: "pronoun", amharic: "አማን", sound: "Aman", icon: "👦", helper: "Aman (Boy)" },
+            { word: "Amen", category: "pronoun", amharic: "አመን", sound: "Amen", icon: "👧", helper: "Amen (Girl)" },
+            { word: "Aman and I", category: "pronoun", amharic: "አማን እና እኔ", sound: "Aman and I", icon: "🧑‍🤝‍🧑", helper: "Aman inna Iné" },
+            { word: "Aman and Alazar", category: "pronoun", amharic: "አማን እና አልአዛር", sound: "Aman and Alazar", icon: "👬", helper: "Aman inna Alazar" }
+        ];
+
+        /* Beautiful Hand-Crafted SVGs (Scalable, offline, gorgeous vector components) */
+        const svgGraphics = {
+            taste: `<svg viewBox="0 0 100 100" class="quiz-svg-graphic"><circle cx="50" cy="50" r="45" fill="#FFF3E0" stroke="#FFB74D" stroke-width="4"/><path d="M30 45 Q50 65 70 45" stroke="#E65100" stroke-width="4" fill="none"/><path d="M40 54 Q50 85 60 54 Z" fill="#FF1744" stroke="#D50000" stroke-width="2"/><line x1="50" y1="54" x2="50" y2="70" stroke="#D50000" stroke-width="2"/></svg>`,
+            touch: `<svg viewBox="0 0 100 100" class="quiz-svg-graphic"><circle cx="50" cy="50" r="45" fill="#E8F5E9" stroke="#81C784" stroke-width="4"/><path d="M35 65 V45 C35 42 38 40 40 40 C42 40 44 42 44 45 V55 M44 55 V35 C44 32 47 30 49 30 C51 30 53 32 53 35 V55 M53 55 V38 C53 35 56 33 58 33 C60 33 62 35 62 38 V55 M62 55 V42 C62 39 65 37 67 37 C69 37 71 39 71 42 V65 C71 75 63 83 53 83 C43 83 35 75 35 65 Z" fill="#FFE082" stroke="#FFB300" stroke-width="3"/></svg>`,
+            smell: `<svg viewBox="0 0 100 100" class="quiz-svg-graphic"><circle cx="50" cy="50" r="45" fill="#E0F2F1" stroke="#4DB6AC" stroke-width="4"/><path d="M45 35 Q50 25 55 35 Q58 45 50 65 Q42 45 45 35 Z" fill="#FFD54F" stroke="#FFB300" stroke-width="3"/><circle cx="46" cy="58" r="2" fill="#3E2723"/><circle cx="54" cy="58" r="2" fill="#3E2723"/><path d="M48 20 Q50 15 52 20 M44 18 Q46 12 48 18" stroke="#80CBC4" stroke-width="2" fill="none"/></svg>`,
+            walk: `<svg viewBox="0 0 100 100" class="quiz-svg-graphic"><circle cx="50" cy="50" r="45" fill="#E1F5FE" stroke="#4FC3F7" stroke-width="4"/><circle cx="55" cy="25" r="8" fill="#37474F"/><path d="M55 33 L50 50 L40 65 L45 78 M50 50 L58 62 L65 76" stroke="#37474F" stroke-width="5" stroke-linecap="round" fill="none"/><path d="M52 35 Q40 42 35 38" stroke="#37474F" stroke-width="4" stroke-linecap="round" fill="none"/></svg>`,
+            hear: `<svg viewBox="0 0 100 100" class="quiz-svg-graphic"><circle cx="50" cy="50" r="45" fill="#F3E5F5" stroke="#BA68C8" stroke-width="4"/><path d="M40 30 C30 30 30 50 30 50 C30 58 35 65 45 65 M40 40 C35 40 35 50 35 50" fill="none" stroke="#8E24AA" stroke-width="4" stroke-linecap="round"/><path d="M55 30 Q65 40 65 50 Q65 60 55 70 M60 20 Q75 40 75 50 Q75 65 60 80" fill="none" stroke="#BA68C8" stroke-width="4" stroke-linecap="round"/></svg>`,
+            see: `<svg viewBox="0 0 100 100" class="quiz-svg-graphic"><circle cx="50" cy="50" r="45" fill="#E8EAF6" stroke="#7986CB" stroke-width="4"/><path d="M15 50 Q50 15 85 50 Q50 85 15 50 Z" fill="white" stroke="#3F51B5" stroke-width="4"/><circle cx="50" cy="50" r="20" fill="#2196F3"/><circle cx="50" cy="50" r="10" fill="#1A237E"/><circle cx="45" cy="45" r="4" fill="white"/></svg>`,
+            eat: `<svg viewBox="0 0 100 100" class="quiz-svg-graphic"><circle cx="50" cy="50" r="45" fill="#FBE9E7" stroke="#FF8A65" stroke-width="4"/><path d="M30 50 Q40 40 60 40 C70 40 75 48 75 52 Q60 58 30 50 Z" fill="#FFCCBC" stroke="#D84315" stroke-width="3"/><path d="M30 50 Q50 65 75 52" fill="none" stroke="#D84315" stroke-width="3"/><path d="M40 75 Q50 68 60 75" fill="none" stroke="#D84315" stroke-width="4"/><path d="M45 44 C42 41 42 37 45 35" stroke="#4CAF50" stroke-width="3" fill="none"/></svg>`
+        };
+
+        /* Grammatical Sentence Structures (To-Be Verbs Game mapping subjects to verb modifiers) */
+        const grammarPool = [
+            { subject: "I", helper: "እኔ", verb: "am", predicate: "seeing a beautiful yellow bird 🐦." },
+            { subject: "We", helper: "እኛ", verb: "are", predicate: "eating fresh Ethiopian bread 🥖." },
+            { subject: "You", helper: "አንተ / አንቺ", verb: "are", predicate: "hearing the beautiful music 🎵." },
+            { subject: "They", helper: "እነሱ", verb: "are", predicate: "touching the fluffy little kitten 🐱." },
+            { subject: "She", helper: "እሷ (Amen)", verb: "is", predicate: "tasting the sweet honey 🍯." },
+            { subject: "He", helper: "እሱ (Alazar)", verb: "is", predicate: "walking to school with joy 🏫." },
+            { subject: "It", helper: "እሱ / እሷ (ለእንስሳ)", verb: "is", predicate: "smelling the pretty rose flower 🌹." },
+            { subject: "Fetya", helper: "ፈትያ (Girl)", verb: "is", predicate: "seeing the bright morning sun ☀️." },
+            { subject: "Bete", helper: "ቤቴ (Girl)", verb: "is", predicate: "eating a big green apple 🍏." },
+            { subject: "Alazar", helper: "አልአዛር (Boy)", verb: "is", predicate: "hearing a friendly dog bark 🐕." },
+            { subject: "Aman", helper: "አማን (Boy)", verb: "is", predicate: "touching the cool lake water 💧." },
+            { subject: "Aman and I", helper: "አማን እና እኔ", verb: "are", predicate: "walking in the fresh grass 🌿." },
+            { subject: "Aman and Alazar", helper: "አማን እና አልአዛር", verb: "are", predicate: "smelling delicious food 🍲." }
+        ];
+
+        /* App Global State Variables */
+        let currentScore = 0;
+        let activeTab = "learn";
+        let speechVoice = null;
+        let currentGrammarIndex = 0;
+        let currentQuizIndex = 0;
+        let answeredGrammar = false;
+        let answeredQuiz = false;
+
+        /* Initialize and preload web assets */
+        window.onload = function() {
+            setupSpeechEngine();
+            buildVocabularyLists();
+            setupNextGrammarQuestion();
+            setupNextQuizQuestion();
+            updateScoreUI();
+
+            // Run a minor fallback listener for speech voices loading deferred
+            if ('speechSynthesis' in window) {
+                window.speechSynthesis.onvoiceschanged = () => {
+                    setupSpeechEngine();
+                };
+            }
+        };
+
+        /* Web Speech API British Accent Configuration Setup */
+        function setupSpeechEngine() {
+            const banner = document.getElementById("voice-banner");
+            const badge = document.getElementById("voice-desc");
+
+            if (!('speechSynthesis' in window)) {
+                badge.innerText = "❌ Not Supported Offline";
+                banner.style.backgroundColor = "#FFEBEE";
+                badge.style.backgroundColor = "#D32F2F";
+                return;
+            }
+
+            const voices = window.speechSynthesis.getVoices();
+            // Search criteria for British English Voice ('en-GB')
+            let selectedVoice = voices.find(v => v.lang === 'en-GB' || v.lang.startsWith('en-GB'));
+            
+            if (selectedVoice) {
+                speechVoice = selectedVoice;
+                badge.innerText = "🇬🇧 British Voice Active";
+                banner.style.backgroundColor = "#E0F2F1";
+                badge.style.backgroundColor = "#009688";
+            } else {
+                // Fallback to general English
+                selectedVoice = voices.find(v => v.lang.startsWith('en'));
+                if (selectedVoice) {
+                    speechVoice = selectedVoice;
+                    badge.innerText = "🔊 English Voice Active";
+                } else {
+                    badge.innerText = "⚠️ System Voice (No Accent)";
+                    banner.style.backgroundColor = "#FFF3E0";
+                    badge.style.backgroundColor = "#E65100";
+                }
+            }
+        }
+
+        /* British Speech Synthesis Execution */
+        function pronounceWord(text) {
+            if (!('speechSynthesis' in window)) return;
+
+            window.speechSynthesis.cancel(); // Terminate immediate previous utterances
+            const utterance = new SpeechSynthesisUtterance(text);
+            
+            if (speechVoice) {
+                utterance.voice = speechVoice;
+            }
+            // Tailored for early learners: slow, ultra-clear pronunciation
+            utterance.rate = 0.78; 
+            utterance.pitch = 1.1; // Slightly higher pitch is warmer and friendlier for kids
+            window.speechSynthesis.speak(utterance);
+        }
+
+        /* Play dynamic educational reinforcement phrases */
+        function sayPositiveReinforcement() {
+            const congratWords = [
+                "Brilliant!", "Excellent!", "Well done!", "Great job!", "Fantastic!", "Superstar!"
+            ];
+            const word = congratWords[Math.floor(Math.random() * congratWords.length)];
+            pronounceWord(word);
+        }
+
+        /* Build Dynamic Vocab Flashcard Nodes */
+        function buildVocabularyLists() {
+            const sensesGrid = document.getElementById("vocab-grid-senses");
+            const pronounsGrid = document.getElementById("vocab-grid-pronouns");
+
+            sensesGrid.innerHTML = "";
+            pronounsGrid.innerHTML = "";
+
+            vocabulary.forEach(item => {
+                const card = document.createElement("div");
+                card.className = "vocab-card";
+                card.setAttribute("onclick", `pronounceWord('${item.word}')`);
+
+                card.innerHTML = `
+                    <div class="speaker-badge">🔊</div>
+                    <div class="vocab-icon">${item.icon}</div>
+                    <div class="vocab-word">${item.word}</div>
+                    <div class="vocab-amharic">${item.amharic}</div>
+                    <div style="font-size:0.75rem; color:#888; margin-top:4px;">"${item.helper}"</div>
+                `;
+
+                if (item.category === "sense") {
+                    sensesGrid.appendChild(card);
+                } else {
+                    pronounsGrid.appendChild(card);
+                }
+            });
+        }
+
+        /* Navigational tab switching functionality */
+        function switchTab(targetTab) {
+            activeTab = targetTab;
+            
+            // Toggle view visibility
+            document.querySelectorAll(".view-panel").forEach(panel => {
+                panel.classList.remove("active-view");
+            });
+            document.getElementById(`view-${targetTab}`).classList.add("active-view");
+
+            // Toggle active button stylings
+            document.querySelectorAll(".nav-btn").forEach(btn => {
+                btn.classList.remove("active");
+            });
+
+            const activeBtn = document.querySelector(`.nav-btn-${targetTab}`);
+            if (activeBtn) activeBtn.classList.add("active");
+        }
+
+        /* ---------------- SECTION 2: Grammar Gameplay ---------------- */
+        function setupNextGrammarQuestion() {
+            answeredGrammar = false;
+            document.getElementById("next-grammar-btn").style.display = "none";
+            document.getElementById("grammar-feedback").innerHTML = "";
+            
+            // Randomly select next phrase
+            currentGrammarIndex = Math.floor(Math.random() * grammarPool.length);
+            const questionObj = grammarPool[currentGrammarIndex];
+
+            const sentenceArea = document.getElementById("grammar-sentence-area");
+            sentenceArea.innerHTML = `
+                <div class="sentence-subject">
+                    ${questionObj.subject}
+                    <span class="subject-helper">(${questionObj.helper})</span>
+                </div>
+                <div class="blank-space" id="grammar-blank" onclick="pronounceWord('${questionObj.subject}')">?</div>
+                <div>${questionObj.predicate}</div>
+            `;
+
+            // Spoken prompt helper to make it vocal
+            setTimeout(() => {
+                pronounceWord(questionObj.subject);
+            }, 300);
+        }
+
+        function checkVerbAnswer(selectedVerb) {
+            if (answeredGrammar) return; // Prevent double evaluation
+
+            const questionObj = grammarPool[currentGrammarIndex];
+            const blank = document.getElementById("grammar-blank");
+            const feedback = document.getElementById("grammar-feedback");
+
+            if (selectedVerb === questionObj.verb) {
+                // Correct Choice
+                answeredGrammar = true;
+                blank.innerText = questionObj.verb;
+                blank.classList.add("filled");
+                
+                feedback.innerHTML = `<span style="color:var(--primary-green);">✨ Correct! / ልክ ነዎት! ✨</span>`;
+                sayPositiveReinforcement();
+                
+                // Read completed sentence out loud
+                setTimeout(() => {
+                    pronounceWord(`${questionObj.subject} ${questionObj.verb} ${questionObj.predicate}`);
+                }, 1000);
+
+                awardStar();
+                document.getElementById("next-grammar-btn").style.display = "inline-flex";
+            } else {
+                // Shake incorrect element playfully
+                const btnBox = document.getElementById("grammar-box");
+                btnBox.classList.add("shake-element");
+                
+                feedback.innerHTML = `<span style="color:var(--primary-red);">Oops! Try again! / እንደገና ይሞክሩ!</span>`;
+                pronounceWord("No, try again.");
+
+                setTimeout(() => {
+                    btnBox.classList.remove("shake-element");
+                }, 400);
+            }
+        }
+
+        /* ---------------- SECTION 3: Picture Game Setup ---------------- */
+        function setupNextQuizQuestion() {
+            answeredQuiz = false;
+            document.getElementById("next-quiz-btn").style.display = "none";
+            document.getElementById("quiz-feedback").innerHTML = "";
+
+            const senseVocabs = vocabulary.filter(v => v.category === "sense");
+            currentQuizIndex = Math.floor(Math.random() * senseVocabs.length);
+            const correctWord = senseVocabs[currentQuizIndex];
+
+            // Render Graphic Visual representation
+            const visualTarget = document.getElementById("quiz-visual-target");
+            visualTarget.innerHTML = svgGraphics[correctWord.word];
+
+            // Generate distractors (choices)
+            let choices = [correctWord];
+            while (choices.length < 3) {
+                let randomOption = senseVocabs[Math.floor(Math.random() * senseVocabs.length)];
+                if (!choices.includes(randomOption)) {
+                    choices.push(randomOption);
+                }
+            }
+            // Shuffle choices randomly
+            choices.sort(() => Math.random() - 0.5);
+
+            // Output Option Buttons
+            const optionsArea = document.getElementById("quiz-options-area");
+            optionsArea.innerHTML = "";
+
+            choices.forEach(option => {
+                const btn = document.createElement("button");
+                btn.className = "quiz-btn";
+                btn.onclick = () => checkQuizAnswer(option.word, correctWord.word, btn);
+                btn.innerHTML = `
+                    <span>${option.icon} ${option.word}</span>
+                    <span class="btn-amharic">(${option.amharic})</span>
+                `;
+                optionsArea.appendChild(btn);
+            });
+        }
+
+        function checkQuizAnswer(selectedWord, correctWord, buttonElement) {
+            if (answeredQuiz) return;
+
+            const feedback = document.getElementById("quiz-feedback");
+
+            if (selectedWord === correctWord) {
+                answeredQuiz = true;
+                buttonElement.style.borderColor = "var(--primary-green)";
+                buttonElement.style.backgroundColor = "#E8F5E9";
+                buttonElement.classList.add("correct-pulse");
+
+                feedback.innerHTML = `<span style="color:var(--primary-green);">⭐ Wonderful! / ድንቅ ስራ! ⭐</span>`;
+                sayPositiveReinforcement();
+                
+                setTimeout(() => {
+                    pronounceWord(correctWord);
+                }, 900);
+
+                awardStar();
+                document.getElementById("next-quiz-btn").style.display = "inline-flex";
+            } else {
+                buttonElement.classList.add("shake-element");
+                feedback.innerHTML = `<span style="color:var(--primary-red);">Not that one! Let's try once more!</span>`;
+                pronounceWord("Try again");
+
+                setTimeout(() => {
+                    buttonElement.classList.remove("shake-element");
+                }, 400);
+            }
+        }
+
+        /* ---------------- Gamification Score Mechanics & Celebrations ---------------- */
+        function awardStar() {
+            currentScore += 1;
+            updateScoreUI();
+
+            // Run Confetti animation sequence
+            runKidsConfetti();
+
+            // Every 5 stars earned, trigger the big Ethiopian Stars celebratory modal
+            if (currentScore % 5 === 0) {
+                setTimeout(() => {
+                    document.getElementById("celebration-modal").style.display = "flex";
+                    pronounceWord("Congratulations! You are an superstar student!");
+                }, 1200);
+            }
+        }
+
+        function updateScoreUI() {
+            document.getElementById("stars-count").innerText = currentScore;
+            
+            // Build pretty physical stars list
+            const starStr = "⭐";
+            const visualScore = document.getElementById("stars-visual");
+            
+            let htmlContent = "";
+            let limitStars = currentScore % 10;
+            if (limitStars === 0 && currentScore > 0) limitStars = 10;
+            
+            for (let i = 0; i < (limitStars || 1); i++) {
+                htmlContent += "⭐";
+            }
+            visualScore.innerHTML = htmlContent;
+        }
+
+        function closeCelebration() {
+            document.getElementById("celebration-modal").style.display = "none";
+        }
+
+        /* Light, high-performance canvas confetti simulation (no external script required) */
+        let confettiParticles = [];
+        const canvas = document.getElementById("confetti-canvas");
+        const ctx = canvas.getContext("2d");
+
+        function resizeCanvas() {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        }
+        window.addEventListener('resize', resizeCanvas);
+        resizeCanvas();
+
+        function runKidsConfetti() {
+            const colors = ['#FFD54F', '#81C784', '#FF8A80', '#2196F3', '#FF4081'];
+            for (let i = 0; i < 40; i++) {
+                confettiParticles.push({
+                    x: Math.random() * canvas.width,
+                    y: canvas.height + 10,
+                    size: Math.random() * 8 + 5,
+                    color: colors[Math.floor(Math.random() * colors.length)],
+                    speedX: Math.random() * 6 - 3,
+                    speedY: Math.random() * -10 - 5,
+                    rotation: Math.random() * 360,
+                    rotationSpeed: Math.random() * 10 - 5
+                });
+            }
+        }
+
+        function updateConfetti() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            
+            for (let i = confettiParticles.length - 1; i >= 0; i--) {
+                const p = confettiParticles[i];
+                p.x += p.speedX;
+                p.y += p.speedY;
+                p.speedY += 0.25; // gravity simulation
+                p.rotation += p.rotationSpeed;
+
+                ctx.save();
+                ctx.translate(p.x, p.y);
+                ctx.rotate((p.rotation * Math.PI) / 180);
+                ctx.fillStyle = p.color;
+                ctx.fillRect(-p.size / 2, -p.size / 2, p.size, p.size);
+                ctx.restore();
+
+                // Remove out of frame particles
+                if (p.y > canvas.height + 20) {
+                    confettiParticles.splice(i, 1);
+                }
+            }
+            requestAnimationFrame(updateConfetti);
+        }
+        
+        // Initiate active loop for particle system
+        requestAnimationFrame(updateConfetti);
+    </script>
+</body>
+</html>
